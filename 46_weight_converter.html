@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weight Converter</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      background: #e84118;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #333;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      width: 400px;
+    }
+
+    h1 { margin: 0 0 20px; text-align: center; color: #e84118;}
+
+    .input-grp { margin-bottom: 20px; }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      font-size: 1.2rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      outline: none;
+      box-sizing: border-box;
+      transition: 0.3s;
+    }
+
+    input:focus { border-color: #e84118; }
+    
+    .output-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .card {
+      color: #fff;
+      padding: 15px;
+      border-radius: 5px;
+    }
+
+    .card-primary { background: #00a8ff; }
+    .card-success { background: #4cd137; }
+    .card-danger { background: #9c88ff; }
+
+    .card h4 { margin: 0 0 5px; font-weight: 400; font-size: 1.1rem;}
+    .card div { font-size: 1.5rem; font-weight: bold; }
+    
+    #output { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Weight Converter</h1>
+    
+    <div class="input-grp">
+      <input type="number" id="lbsInput" placeholder="Enter Pounds (lbs)...">
+    </div>
+
+    <div id="output" class="output-cards">
+      <div class="card card-primary">
+        <h4>Grams:</h4>
+        <div id="gramsOutput"></div>
+      </div>
+
+      <div class="card card-success">
+        <h4>Kilograms:</h4>
+        <div id="kgOutput"></div>
+      </div>
+
+      <div class="card card-danger">
+        <h4>Ounces:</h4>
+        <div id="ozOutput"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const lbsInput = document.getElementById('lbsInput');
+    const output = document.getElementById('output');
+
+    lbsInput.addEventListener('input', function(e) {
+      let lbs = e.target.value;
+      if(lbs !== '') {
+         output.style.display = 'flex';
+         document.getElementById('gramsOutput').innerHTML = (lbs / 0.0022046).toFixed(2);
+         document.getElementById('kgOutput').innerHTML = (lbs / 2.2046).toFixed(2);
+         document.getElementById('ozOutput').innerHTML = (lbs * 16).toFixed(2);
+      } else {
+         output.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
